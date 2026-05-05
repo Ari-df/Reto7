@@ -1,0 +1,40 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}{{ evento.titulo }}{% endblock %}
+
+{% block content %}
+<h1>{{ evento.titulo }}</h1>
+
+<div class="evento-card">
+    <p><strong>Descripción:</strong> {{ evento.descripcion }}</p>
+    <p><strong>Fecha Inicio:</strong> {{ evento.fecha_inicio|date:"d/m/Y H:i" }}</p>
+    <p><strong>Fecha Fin:</strong> {{ evento.fecha_fin|date:"d/m/Y H:i" }}</p>
+    <p><strong>Ubicación:</strong> {{ evento.ubicacion }}</p>
+    <p><strong>Organizador:</strong> {{ evento.organizador.username }}</p>
+    <p><strong>Cupos disponibles:</strong> {{ cupos_disponibles }}/{{ evento.capacidad_maxima }}</p>
+    <p><strong>Total registrados:</strong> {{ total_registrados }}</p>
+</div>
+
+<div style="margin-top: 20px;">
+    {% if user.is_authenticated %}
+        {% if user == evento.organizador %}
+            <a href="{% url 'editar_evento' evento.id %}" class="btn">Editar Evento</a>
+            <a href="{% url 'eliminar_evento' evento.id %}" class="btn btn-danger">Eliminar Evento</a>
+        {% else %}
+            {% if usuario_registrado %}
+                <a href="{% url 'cancelar_registro' evento.id %}" class="btn btn-danger">Cancelar Registro</a>
+            {% else %}
+                {% if cupos_disponibles > 0 %}
+                    <a href="{% url 'registrar_usuario_evento' evento.id %}" class="btn">Registrarme</a>
+                {% else %}
+                    <p style="color: red;">Evento sin cupos disponibles</p>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+    {% else %}
+        <p>Inicia sesión para registrarte en este evento</p>
+    {% endif %}
+    
+    <a href="{% url 'lista_eventos' %}" class="btn" style="background-color: #6c757d;">Volver</a>
+</div>
+{% endblock %}

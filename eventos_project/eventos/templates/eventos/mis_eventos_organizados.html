@@ -1,0 +1,26 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Mis Eventos Organizados{% endblock %}
+
+{% block content %}
+<h1>Eventos que he organizado</h1><br>
+
+{% if eventos %}
+    <div class="grid">
+        {% for evento in eventos %}
+            <div class="evento-card">
+                <h2>{{ evento.titulo }}</h2>
+                <p><strong>Fecha:</strong> {{ evento.fecha_inicio|date:"d/m/Y H:i" }}</p>
+                <p><strong>Ubicación:</strong> {{ evento.ubicacion }}</p>
+                <p><strong>Registrados:</strong> {{ evento.registros.count }}/{{ evento.capacidad_maxima }}</p>
+                <p><strong>Estado:</strong> {% if evento.esta_activo %}Activo{% else %}Finalizado{% endif %}</p>
+                <a href="{% url 'detalle_evento' evento.id %}" class="btn">Ver Detalles</a>
+                <a href="{% url 'editar_evento' evento.id %}" class="btn">Editar</a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No has organizado ningún evento aún.</p>
+    <a href="{% url 'crear_evento' %}" class="btn">Crear Primer Evento</a>
+{% endif %}
+{% endblock %}

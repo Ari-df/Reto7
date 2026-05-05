@@ -1,0 +1,38 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Iniciar Sesion{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: auto;">
+    <h1 style="text-align: center; margin-bottom: 30px;">Iniciar Sesion</h1>
+    
+    {% if form.errors %}
+    <div class="error" style="margin-bottom: 20px;">
+        Usuario o contraseña incorrectos. Por favor intenta de nuevo.
+    </div>
+    {% endif %}
+    
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Usuario:</label>
+            <input type="text" name="username" required 
+                   style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Contraseña:</label>
+            <input type="password" name="password" required 
+                   style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+        </div>
+        
+        <button type="submit" style="width: 100%; padding: 12px; font-size: 16px;">Iniciar Sesion</button>
+        <input type="hidden" name="next" value="{{ next }}">
+    </form>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <p>¿No tienes cuenta? <a href="{% url 'registro' %}">Registrate aqui</a></p>
+    </div>
+</div>
+{% endblock %}

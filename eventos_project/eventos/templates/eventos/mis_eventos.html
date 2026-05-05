@@ -1,0 +1,26 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Mis Eventos Registrados{% endblock %}
+
+{% block content %}
+<h1>Eventos en los que estoy registrado</h1><br>
+
+{% if registros %}
+    <div class="grid">
+        {% for registro in registros %}
+            <div class="evento-card">
+                <h2>{{ registro.evento.titulo }}</h2>
+                <p><strong>Fecha:</strong> {{ registro.evento.fecha_inicio|date:"d/m/Y H:i" }}</p>
+                <p><strong>Ubicación:</strong> {{ registro.evento.ubicacion }}</p>
+                <p><strong>Registrado el:</strong> {{ registro.fecha_registro|date:"d/m/Y H:i" }}</p>
+                <p><strong>Asistió:</strong> {% if registro.asistio %}Sí{% else %}Pendiente{% endif %}</p>
+                <a href="{% url 'detalle_evento' registro.evento.id %}" class="btn">Ver Evento</a>
+                <a href="{% url 'cancelar_registro' registro.evento.id %}" class="btn btn-danger">Cancelar Registro</a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No estás registrado en ningún evento.</p><br>
+    <a href="{% url 'lista_eventos' %}" class="btn">Ver Eventos Disponibles</a>
+{% endif %}
+{% endblock %}

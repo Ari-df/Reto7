@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Entorno virtual
+venv/
+env/
+ENV/
+.venv/
+
+# Django
+db.sqlite3
+*.log
+*.pot
+*.pyc
+local_settings.py
+
+# Archivos subidos por usuarios
+media/
+*.jpg
+*.png
+*.jpeg
+*.gif
+
+# Archivos estáticos recolectados
+staticfiles/
+static_root/
+
+# Archivos de configuración local
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Archivos de backup
+*.bak
+*.backup

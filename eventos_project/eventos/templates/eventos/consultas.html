@@ -1,0 +1,43 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Consultas Avanzadas{% endblock %}
+
+{% block content %}
+<h1>Consultas Avanzadas - ORM</h1>
+
+<h2>Eventos con más registros</h2>
+<table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr><th>Título</th><th>Fecha</th><th>Total Registros</th></tr>
+    </thead>
+    <tbody>
+        {% for evento in eventos_con_conteo %}
+        <tr>
+            <td>{{ evento.titulo }}</td>
+            <td>{{ evento.fecha_inicio|date:"d/m/Y" }}</td>
+            <td>{{ evento.total_registros }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Estadísticas</h2>
+<ul>
+    <li>Eventos este mes: <strong>{{ eventos_mes }}</strong></li>
+</ul>
+
+<h2>Usuarios más activos</h2>
+<table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr><th>Usuario</th><th>Total Eventos Participados</th></tr>
+    </thead>
+    <tbody>
+        {% for usuario in usuarios_activos %}
+        <tr>
+            <td>{{ usuario.username }}</td>
+            <td>{{ usuario.total_registros }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
